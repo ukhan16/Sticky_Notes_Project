@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ye login page h jahan user login krega form k through -->
+<section class="panel" style="max-width: 520px; margin: 0 auto;">
+<h2>Welcome Back</h2>
+<p>Log in to continue managing your notes.</p>
+
+<form method="POST">
+{% csrf_token %}
+{{ form.as_p }}
+
+<div class="actions">
+<button class="btn btn-primary" type="submit">Login</button>
+<a class="btn btn-soft" href="/register/">Create Account</a>
+</div>
+</form>
+</section>
+
+{% endblock %}

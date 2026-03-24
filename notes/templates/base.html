@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!-- main html file -->
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sticky Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* styling yahn hui h page ki */
+:root {
+	--bg-1: #f9f3e9;
+	--bg-2: #e8f0f2;
+	--ink: #1e2936;
+	--muted: #5c6772;
+	--line: #cad5de;
+	--card: #ffffffd9;
+	--brand: #e85d2a;
+	--brand-ink: #ffffff;
+	--brand-2: #16827a;
+	--danger: #bf2934;
+	--shadow: 0 14px 36px rgba(21, 35, 48, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Space Grotesk", "Segoe UI", sans-serif;
+	color: var(--ink);
+	background:
+		radial-gradient(circle at 10% 10%, #ffc48f66 0, transparent 45%),
+		radial-gradient(circle at 90% 20%, #9ad5d166 0, transparent 40%),
+		linear-gradient(140deg, var(--bg-1), var(--bg-2));
+	min-height: 100vh;
+}
+
+.shell {
+	max-width: 980px;
+	margin: 32px auto;
+	padding: 0 16px;
+}
+
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--card);
+	backdrop-filter: blur(5px);
+	box-shadow: var(--shadow);
+}
+
+.brand {
+	text-decoration: none;
+	color: var(--ink);
+	font-weight: 700;
+	letter-spacing: 0.4px;
+}
+
+.brand small {
+	display: block;
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 11px;
+	letter-spacing: 0.8px;
+	color: var(--muted);
+	text-transform: uppercase;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.link-btn,
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	text-decoration: none;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.link-btn {
+	padding: 9px 12px;
+	background: #fff;
+	border-color: var(--line);
+	color: var(--ink);
+}
+
+.link-btn:hover,
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn {
+	padding: 10px 14px;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.btn-primary {
+	background: var(--brand);
+	color: var(--brand-ink);
+	box-shadow: 0 8px 18px rgba(232, 93, 42, 0.28);
+}
+
+.btn-primary:hover {
+	box-shadow: 0 12px 22px rgba(232, 93, 42, 0.34);
+}
+
+.btn-soft {
+	background: #fff;
+	color: var(--ink);
+	border-color: var(--line);
+}
+
+.btn-danger {
+	background: var(--danger);
+	color: #fff;
+}
+
+.main {
+	margin-top: 18px;
+}
+
+.panel {
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: var(--card);
+	box-shadow: var(--shadow);
+	padding: 20px;
+	animation: rise 0.45s ease;
+}
+
+h1,
+h2,
+h3 {
+	margin-top: 0;
+	letter-spacing: 0.2px;
+}
+
+p {
+	color: var(--muted);
+	line-height: 1.55;
+}
+
+form p {
+	margin: 0 0 14px;
+}
+
+label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+input,
+textarea,
+select {
+	width: 100%;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 11px 12px;
+	font-family: inherit;
+	font-size: 14px;
+	background: #fff;
+	color: var(--ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	outline: none;
+	border-color: var(--brand-2);
+	box-shadow: 0 0 0 4px rgba(22, 130, 122, 0.16);
+}
+
+textarea {
+	min-height: 140px;
+	resize: vertical;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 700px) {
+	.shell {
+		margin: 16px auto;
+	}
+
+	.topbar {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<nav class="topbar">
+<a class="brand" href="/notes/">
+Sticky Notes
+<small>by Muhammad Usama Irshad Khan</small>
+</a>
+
+<div class="nav-links">
+<a class="link-btn" href="/notes/">Notes</a>
+
+{% if user.is_authenticated %}
+<form action="/logout/" method="post" style="display:inline; margin:0;">
+{% csrf_token %}
+<button class="btn btn-soft" type="submit">Logout</button>
+</form>
+{% else %}
+<a class="link-btn" href="/login/">Login</a>
+<a class="btn btn-primary" href="/register/">Register</a>
+{% endif %}
+</div>
+</nav>
+
+<main class="main">
+{% block content %}
+{% endblock %}
+</main>
+
+</div>
+
+</body>
+</html>
